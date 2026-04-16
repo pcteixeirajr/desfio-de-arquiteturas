@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EventoLancamentoRegistrado",
+  "type": "object",
+  "required": [
+    "eventoId",
+    "tipoEvento",
+    "ocorridoEm",
+    "comercianteId",
+    "lancamentoId",
+    "dataNegocio",
+    "tipo",
+    "valor"
+  ],
+  "properties": {
+    "eventoId": {
+      "type": "string"
+    },
+    "tipoEvento": {
+      "type": "string",
+      "const": "LancamentoRegistrado"
+    },
+    "ocorridoEm": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "comercianteId": {
+      "type": "string"
+    },
+    "lancamentoId": {
+      "type": "string"
+    },
+    "dataNegocio": {
+      "type": "string",
+      "format": "date"
+    },
+    "tipo": {
+      "type": "string",
+      "enum": ["Debito", "Credito"]
+    },
+    "valor": {
+      "type": "number"
+    },
+    "descricao": {
+      "type": "string"
+    },
+    "origem": {
+      "type": "string"
+    }
+  }
+}

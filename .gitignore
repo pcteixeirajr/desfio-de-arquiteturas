@@ -1,0 +1,10 @@
+**/bin/
+**/obj/
+**/.vs/
+**/.appdata/
+**/.dotnet-home/
+**/.nuget/
+*.log
+arquitetura software/data/*.db
+arquitetura software/data/*.db-shm
+arquitetura software/data/*.db-wal

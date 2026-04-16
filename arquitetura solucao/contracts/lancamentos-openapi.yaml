@@ -1,0 +1,144 @@
+openapi: 3.0.3
+info:
+  title: API de Controle de Lancamentos
+  version: 1.0.0
+  description: API responsavel por registrar e consultar lancamentos de debito e credito.
+servers:
+  - url: https://api.exemplo.com
+paths:
+  /v1/lancamentos:
+    post:
+      summary: Registra um novo lancamento
+      operationId: criarLancamento
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: header
+          name: Chave-Idempotencia
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegistrarLancamentoRequest'
+      responses:
+        '201':
+          description: Lancamento registrado com sucesso
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RegistrarLancamentoResponse'
+        '400':
+          description: Requisicao invalida
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RespostaErro'
+        '409':
+          description: Conflito de idempotencia
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RespostaErro'
+    get:
+      summary: Lista lancamentos por data de negocio
+      operationId: listarLancamentos
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: query
+          name: comercianteId
+          required: true
+          schema:
+            type: string
+        - in: query
+          name: dataNegocio
+          required: true
+          schema:
+            type: string
+            format: date
+      responses:
+        '200':
+          description: Lista de lancamentos
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  itens:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/RegistrarLancamentoResponse'
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    RegistrarLancamentoRequest:
+      type: object
+      required:
+        - comercianteId
+        - dataNegocio
+        - tipo
+        - valor
+        - descricao
+      properties:
+        comercianteId:
+          type: string
+          example: lojista-001
+        dataNegocio:
+          type: string
+          format: date
+          example: 2026-04-16
+        tipo:
+          type: string
+          enum: [Debito, Credito]
+        valor:
+          type: number
+          format: double
+          example: 125.50
+        descricao:
+          type: string
+          example: Venda no PDV
+        origem:
+          type: string
+          example: PDV
+    RegistrarLancamentoResponse:
+      type: object
+      properties:
+        lancamentoId:
+          type: string
+          example: 8c17f1c4-4ab8-4f9c-a8f9-6450d5b96f33
+        comercianteId:
+          type: string
+        dataNegocio:
+          type: string
+          format: date
+        tipo:
+          type: string
+          enum: [Debito, Credito]
+        valor:
+          type: number
+          format: double
+        descricao:
+          type: string
+        origem:
+          type: string
+        criadoEm:
+          type: string
+          format: date-time
+        situacao:
+          type: string
+          example: CRIADO
+    RespostaErro:
+      type: object
+      properties:
+        codigo:
+          type: string
+        mensagem:
+          type: string
